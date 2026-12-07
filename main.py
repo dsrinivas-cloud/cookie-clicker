@@ -1,4 +1,5 @@
 from nicegui import ui
+import os
 playercount = 0
 chocolate_chip_cookie = False
 def get_score(cookietype):
@@ -17,7 +18,7 @@ def make_button():
                 chocolate = ui.button( ' Chocolate chip cookie!', on_click=lambda: get_score("chocolate chip cookie"))
                 chocolate_chip_cookie = True
 make_button()
-ui.run(on_air= 'iUKpB6L09Ma72fF8')
+ui.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
 
 
 
